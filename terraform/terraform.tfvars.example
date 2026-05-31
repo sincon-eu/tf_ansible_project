@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and adjust as needed.
+# terraform.tfvars is gitignored (may contain environment-specific values).
+
+container_count = 3
+environment     = "lab"
+# ssh_port_start = 2221
+# web_port_start = 8081

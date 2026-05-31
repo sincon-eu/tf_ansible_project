@@ -1,0 +1,5 @@
+---
+# Default values - lowest precedence, meant to be overridden.
+nginx_port: 80
+site_title: "Provisioned by Terraform + Ansible"
+site_message: "This host was provisioned by Terraform and configured by Ansible."

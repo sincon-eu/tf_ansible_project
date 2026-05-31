@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ site_title }}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; color: #2c3e50; }
+        h1 { color: #1a1a1a; }
+        .meta { background: #f4f4f4; padding: 1rem; border-radius: 6px; font-family: monospace; font-size: 0.9rem; }
+        .label { color: #888; }
+    </style>
+</head>
+<body>
+    <h1>{{ site_title }}</h1>
+    <p>{{ site_message }}</p>
+    <div class="meta">
+        <div><span class="label">hostname:</span> {{ ansible_facts['hostname'] }}</div>
+        <div><span class="label">os:</span> {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}</div>
+        <div><span class="label">ip:</span> {{ ansible_facts['default_ipv4']['address'] | default('n/a') }}</div>
+        <div><span class="label">configured:</span> {{ ansible_date_time.iso8601 }}</div>
+    </div>
+</body>
+</html>
