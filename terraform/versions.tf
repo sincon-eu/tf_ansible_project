@@ -1,6 +1,12 @@
 terraform {
-  required_version = ">= 1.5"
+  cloud {
+    organization = "mrplumber"
+    workspaces {
+      name = "tf-labs"
+    }
+  }
 
+  required_version = ">= 1.5"
   required_providers {
     docker = {
       source  = "kreuzwerker/docker"
@@ -12,5 +18,3 @@ terraform {
     }
   }
 }
-
-provider "docker" {}

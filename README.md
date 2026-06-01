@@ -28,7 +28,7 @@ down to containers instead of VMs.
     ├─ 1. ssh-keygen          generate keypair for Ansible -> hosts
     ├─ 2. docker build        base image: Ubuntu + sshd + python3
     ├─ 3. terraform apply     N containers + write ansible/inventory.ini
-    └─ 5. ansible-playbook     install + configure nginx on each host
+    └─ 4. ansible-playbook     install + configure nginx on each host
 
   Terraform                         Ansible
   ─────────                         ───────
@@ -66,6 +66,7 @@ curl http://localhost:8083
 ### Terraform (`terraform/`)
 
 - **Providers pinned** in `versions.tf` (docker, local)
+- **Terraform cloud config** in `versions.tf` to keep *tfstate remote & locked
 - **`for_each` over a computed map** (`local.containers`) rather than `count`,
   giving each container a stable identity — removing the middle one doesn't
   reshuffle the others
@@ -104,25 +105,3 @@ Override Ansible variables (e.g. site title) by editing
 cd ansible
 ansible-playbook site.yml -e "site_title='My Custom Title'"
 ```
-
-## Extending to AWS (next step)
-
-The structure is intentionally cloud-portable. To target AWS instead of Docker:
-
-1. Swap the `docker` provider for `aws` in `versions.tf`
-2. Replace `docker_container` with `aws_instance` (same `for_each` pattern)
-3. Replace `docker_image` with an `aws_ami` data source
-4. Adjust the inventory template to use instance public IPs instead of
-   localhost ports
-5. The entire Ansible side stays **unchanged** — it just gets a different
-   inventory
-
-That last point is the value of the split: the configuration layer doesn't
-care whether it's talking to a container or an EC2 instance.
-
-## Notes
-
-- State is local (`terraform.tfstate`) for this demo. In a team setting this
-  would be a remote backend (S3 + DynamoDB lock, or Terraform Cloud) with
-  versioning and encryption.
-- SSH keys and inventory are gitignored — they're generated per run.
