@@ -1,0 +1,9 @@
+# Ansible
+ansible/inventory.ini
+ansible/keys/
+
+# Terraform
+*.tfstate*
+**/.terraform/*
+*.tfvars
+!*.tfvars.example
